@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdminEmail() {
+      return request.auth != null && (
+        request.auth.token.admin == true ||
+        ['mainAdmin', 'obsAdmin', 'saltAdmin', 'newgroundAdmin'].hasAny(request.auth.token.role)
+      );
+    }
+
+    function isMainAdmin() {
+      return request.auth != null && request.auth.token.role == 'mainAdmin';
+    }
+
+    function canAccessResidence(residence) {
+      return request.auth != null &&
+        (
+          request.auth.token.role == 'mainAdmin' || 
+          (request.auth.token.role == 'obsAdmin' && residence == 'My Domain Observatory') ||
+          (request.auth.token.role == 'saltAdmin' && residence == 'My Domain Salt River') ||
+          (request.auth.token.role == 'newgroundAdmin' && residence == 'Newground Living')
+        );
+    }
+
+    // Public data
+    match /public/{document=**} {
+      allow read: if true;
+    }
+
+    // Admins collection - server-side only
+    match /admins/{userId} {
+      allow read: if isAdminEmail();
+      allow write: if false; // Only server can write
+    }
+
+    // Tenants collection
+    match /tenants/{userId} {
+      allow read, write: if isAuthenticated() && 
+                          (request.auth.uid == userId || 
+                           (isAdminEmail() && canAccessResidence(resource.data.residence)));
+    }
+
+    // Maintenance Requests - updated with role-based access
+    match /maintenanceRequests/{requestId} {
+      allow read: if isAdminEmail(); // Only authenticated admins can view
+      allow create: if true; // Allow unauthenticated tenants to create (upload images and details)
+      allow update: if isAdminEmail() || 
+        (isAuthenticated() && request.auth.uid == resource.data.tenantId);
+      allow delete: if isAdminEmail();
+    }
+
+ // Feedback - allow unauthenticated users to submit if the request contains valid tenantId and maintenanceRequestId
+match /feedback/{feedbackId} {
+  allow read: if isAdminEmail() || 
+              (isAuthenticated() && request.auth.uid == resource.data.tenantId);
+
+  allow create: if request.resource.data.tenantId is string &&
+                 request.resource.data.maintenanceRequestId is string;
+
+  allow update: if isAdminEmail() || 
+                (isAuthenticated() && request.auth.uid == resource.data.tenantId);
+
+  allow delete: if isAdminEmail();
+}
+
+    // Stock
+    match /stock/{itemId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdminEmail();
+    }
+
+    // Admin emails get full access as fallback (must come last)
+    match /{document=**} {
+      allow read, write: if isAdminEmail();
+    }
+  }
+}

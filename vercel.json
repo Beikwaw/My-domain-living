@@ -1,0 +1,20 @@
+{
+  "buildCommand": "next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "outputDirectory": ".next",
+  "regions": ["fra1"],
+  "env": {
+    "NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyA4rsp5r96Ftk0GQYv0Ewi8TL25B-A1wes",
+    "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "my-domain-student-living.firebaseapp.com",
+    "NEXT_PUBLIC_FIREBASE_PROJECT_ID": "my-domain-student-living",
+    "NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET": "my-domain-student-living.appspot.com",
+    "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "469312881146",
+    "NEXT_PUBLIC_FIREBASE_APP_ID": "1:469312881146:web:3adb6915d23de606aa6443",
+    "NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID": "G-BPG6JFQ8ME",
+    "FIREBASE_ADMIN_PROJECT_ID": "my-domain-student-living",
+    "FIREBASE_ADMIN_CLIENT_EMAIL": "firebase-adminsdk-fbsvc@my-domain-student-living.iam.gserviceaccount.com",
+    "FIREBASE_ADMIN_PRIVATE_KEY": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDjlc+37nz9Vdg5\nFecOSLFLSx/goEkdx8wV/TLCqtsXq8fQXo6//JtAibNDq+4Nn2tLNaX4RUGTpxMY\nxCiTsIfsXdyVPtqoy2JAA4yXsrDVXH2+0194eV0JOdOV2SPfV+K6A2VJnB8VhP7q\nsC3iTEdVP2CaI3+gaM5P3z6gLwgwYaIo+rYfSx3p5UoEQMUpmVFsVOLwPAgNrJ8m\nNC/eHHt/l7st/1lAzTFonmqTO9yJrZo/6zmUdRDJrzrPRCg7UI2/rJVV39ox6LOk\nG+SOX+Ad4e9p0tmUtM3oFS0bSrbcrY1WsoZ3jNxP7vKY9dooRyPnLVfgE4f/ah02\nrcpbsT6hAgMBAAECggEAJQilVwhrdWwJNeze/v+MPjTY2Jwsmbh/+NoNbwkPgvAU\noU8pyosIFn3x2mK5Z6UX+BKgUeCvNaA75s1QzwusaqWxdeXW/h2ufL03HR5aUTXu\nTmWmBPw2zAAJcrp1cGwkPGG+EzbhBgbw1m7Z4JfKCdC43wxEwe0cGXo5/iX5HqoN\n7fx/3KCEGv4EsJTPxS5RVj2uwfl94h1TCOD0b14IumsbLB3Y8vGcdgo6w5gwj3Zz\nu2R0DZa3mnjFh3nvjaaukzYubCX03wjHN5pEXszNO7BH2WGoDKkObAYU68Bsghwx\nDXAtw0Zkq+pkV6n0pvbwcdyRQl2ejdRbqdEHQ2u42QKBgQD8vDm5k4OL9U7qlS5X\nhIqHINLR7wtn6QPvtHW/kkEqHwcSaY+pqwi5gEe3Hy0HIBejqJ5C31xsQcn7L3s1\nufQffHLYedtKEet5VG/zTvaXOHZ3CMFv6oVSrXWQ5aVEQp45Xi/1J3parxEypmsd\ngAkTy5n9Y+EBqzBfAU8hako5ZQKBgQDmhmqxT8tYZ03A8HVO1a1zNC/WdwkwX7rd\njYSOLLYMStUnrP66t19yNvxvc6amFUrY6agr6cfNOgCvow/9L3Z4d5wqoDZrr48K\nE4cemnIU7QRbO72EclXpQ/MENvVRUXbef/CjHQ7lGOCHNeeLUSyvgT96PsWUnPZi\nr4m5Bwf6jQKBgEiekPuYvlCl0OIosWMmS2Oec9UsmZtm4eGrebXtAVpoBfEtccEv\nytb6XCDrDVYhy4kT9z2Bzp2wnafWMdHzN4kgiiNXiEIVOhLnxy8jPkmfSLLVSjet\nLFfgTYqv4bfmaG5VePQ5Prf127wxA1A7rOAKPZoIa+u9061IxAL29pLdAoGBAIZ0\npixPX0przoUXe0SFCwrjyHctrNVjMKnizgri9zfKOfNPSq/7HpeOjMQwz2WVi7di\n6WzbiWchSp8m27+P/GidUx/lnHhIyIRXCXuHF70u1VilSo/C5GsO7+Job8ODYXK7\nas6otzRWwzb58Nhoe0jOeQjDLhjVSDwdKJYcDMJNAoGBALw+QGCj/XZr/EnZqapd\n/26htjCc+2Mj8w8HMJOy71Y/njzz9pF+1bs3f0GW1sLRslwGvVTQGZ9UfQ7EUgdg\nr1xmJSnuozbkqi1ie+UuWc5XUAXtZsSFpXXXXG1YErs7u8z+471HA4+n2XWfV0sE\nm6PBS5CfmBCIIZD/eEgoIeFH\n-----END PRIVATE KEY-----\n"
+  }
+}
