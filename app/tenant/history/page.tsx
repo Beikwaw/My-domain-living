@@ -33,12 +33,12 @@ interface MaintenanceRequest {
 
 const RequestHistory = () => {
   const [requestsList, setRequestsList] = useState<MaintenanceRequest[]>([])
-  const { currentUser } = useAuth()
+  const { currentUser, loading: authLoading } = useAuth()
   const router = useRouter()
 
   useEffect(() => {
     const fetchRequests = async () => {
-      if (!currentUser) return
+      if (!currentUser || authLoading) return
 
       const requestsCollection = collection(db, "maintenanceRequests")
       const q = query(requestsCollection, where("tenantId", "==", currentUser.uid), orderBy("submittedAt", "desc"))
@@ -49,7 +49,7 @@ const RequestHistory = () => {
 
         querySnapshot.forEach((doc) => {
           const data = doc.data() as DocumentData
-          requestsList.push({
+          requests.push({
             id: doc.id,
             tenantId: data.tenantId,
             tenantName: data.tenantName,
@@ -77,7 +77,7 @@ const RequestHistory = () => {
     }
 
     fetchRequests()
-  }, [currentUser])
+  }, [currentUser, authLoading])
 
   return (
     <div className="container py-10">

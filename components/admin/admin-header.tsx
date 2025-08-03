@@ -1,7 +1,12 @@
 import Image from "next/image"
 import Link from "next/link"
 
-const AdminHeader = () => {
+interface AdminHeaderProps {
+  adminData: any
+  onLogout: () => Promise<void>
+}
+
+const AdminHeader = ({ adminData, onLogout }: AdminHeaderProps) => {
   return (
     <div className="flex items-center gap-4">
       <Link href="/admin/dashboard" className="flex items-center gap-3">

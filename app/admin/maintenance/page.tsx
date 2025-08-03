@@ -118,6 +118,7 @@ export default function AdminMaintenancePage() {
         return {
           id: doc.id,
           ...data,
+          residence: data.residence || "", // Ensure residence is always defined
           submittedAt: data.submittedAt?.toDate() || new Date(),
           updatedAt: data.updatedAt?.toDate() || data.submittedAt?.toDate() || new Date(),
         }

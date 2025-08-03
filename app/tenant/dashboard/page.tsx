@@ -116,11 +116,19 @@ const TenantDashboard = () => {
         const data = doc.data()
         return {
           id: doc.id,
-          ...data,
+          issueType: data.issueType || "Maintenance",
           issueTitle: data.issueTitle || data.issueType || "Maintenance Request",
+          issueLocation: data.issueLocation || "",
+          description: data.description || "",
           submittedAt: data.submittedAt,
           lastUpdatedAt: data.lastUpdatedAt || data.submittedAt,
-        }
+          status: data.status || "Pending",
+          rating: data.rating,
+          feedback: data.feedback,
+          hasFeedback: data.hasFeedback || false,
+          urgencyLevel: data.urgencyLevel || "Medium",
+          residence: data.residence || "",
+        } as MaintenanceRequest
       })
       setMaintenanceRequests(requests)
     } catch (error: any) {

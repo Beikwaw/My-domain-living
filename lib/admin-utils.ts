@@ -1,46 +1,53 @@
 import { auth } from "./firebase"
 
-// Define admin roles and their permissions
+// Define admin roles and their permissions - Updated to match new role structure
 export const ADMIN_ROLES = {
-  MAIN_ADMIN: "main_admin",
-  OBSERVATORY_ADMIN: "observatory_admin",
-  SALT_RIVER_ADMIN: "salt_river_admin",
-  NEWGROUND_ADMIN: "newground_admin",
+  MAIN: "main", // Super admin - all residences  
+  MDO: "mdo",   // Observatory admin
+  MDS: "mds",   // Salt River admin
+  MDW: "mdw",   // Newground admin
 } as const
 
-// Map residence names to admin emails and permissions
+// Map residence names to admin emails and permissions - Updated role structure
 export const ADMIN_EMAILS = {
   "reztekportal@gmail.com": {
-    role: ADMIN_ROLES.MAIN_ADMIN,
+    role: ADMIN_ROLES.MAIN,
     name: "Main Admin",
     residences: ["My Domain Observatory", "My Domain Salt River", "Newground Living"],
     canAccessAll: true,
   },
   "obsadmin@mydomainliving.co.za": {
-    role: ADMIN_ROLES.OBSERVATORY_ADMIN,
+    role: ADMIN_ROLES.MDO,
     name: "Observatory Admin",
     residences: ["My Domain Observatory"],
     canAccessAll: false,
   },
   "saltadmin@mydomainliving.co.za": {
-    role: ADMIN_ROLES.SALT_RIVER_ADMIN,
+    role: ADMIN_ROLES.MDS,
     name: "Salt River Admin",
     residences: ["My Domain Salt River"],
     canAccessAll: false,
   },
   "rentals@newgroundsliving.co.za": {
-    role: ADMIN_ROLES.NEWGROUND_ADMIN,
+    role: ADMIN_ROLES.MDW,
     name: "Newground Admin",
     residences: ["Newground Living"],
     canAccessAll: false,
   },
 } as const
 
-// Map residence selections to admin emails for notification purposes
+// Map residence selections to admin emails for notification purposes - Updated
 export const RESIDENCE_TO_ADMIN = {
-  "My Domain Observatory": "obsadmin@mydomainliving.co.za",
-  "My Domain Salt River": "saltadmin@mydomainliving.co.za",
-  "Newground Living": "rentals@newgroundsliving.co.za",
+  "My Domain Observatory": "obsadmin@mydomainliving.co.za", // MDO role
+  "My Domain Salt River": "saltadmin@mydomainliving.co.za", // MDS role
+  "Newground Living": "rentals@newgroundsliving.co.za",     // MDW role
+} as const
+
+// Map residence to role codes for easy reference
+export const RESIDENCE_TO_ROLE = {
+  "My Domain Observatory": ADMIN_ROLES.MDO,
+  "My Domain Salt River": ADMIN_ROLES.MDS, 
+  "Newground Living": ADMIN_ROLES.MDW,
 } as const
 
 // Check if a user is an admin based on email (no database operations)
